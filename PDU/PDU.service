@@ -1,0 +1,15 @@
+[Unit]
+Description=PDU Web Application
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/rpi/PDU/app.py
+WorkingDirectory=/home/rpi/PDU
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=rpi
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

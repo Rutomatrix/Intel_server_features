@@ -1,0 +1,15 @@
+[Unit]
+Description=POS Code Flask Application
+After=network.target
+
+[Service]
+User=rpi
+Group=rpi
+WorkingDirectory=/home/rpi/Firmware
+ExecStart=/usr/bin/python3 /home/rpi/Firmware/app.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

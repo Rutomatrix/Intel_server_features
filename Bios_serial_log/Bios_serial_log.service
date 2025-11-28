@@ -1,0 +1,15 @@
+[Unit]
+Description=Bios Serial Log
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/rpi/Bios_serial_log/app.py
+WorkingDirectory=/home/rpi/Bios_serial_log
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=rpi
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

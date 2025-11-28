@@ -1,0 +1,15 @@
+[Unit]
+Description= Post code reading
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/rpi/poscode/app.py
+WorkingDirectory=/home/rpi/poscode
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=rpi
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

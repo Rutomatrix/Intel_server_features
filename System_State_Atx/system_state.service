@@ -1,0 +1,15 @@
+[Unit]
+Description=System state and ATX
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/rpi/system_state_ui/server.py
+WorkingDirectory=/home/rpi/system_state_ui
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=rpi
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
